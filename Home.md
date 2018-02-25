@@ -28,7 +28,7 @@ Delete the segment_tree.
 
 #### Node operations
 1. `s.push_up(c)` updates the value of node `c` using the value of its left child and right child.
-2. `s.push_down(c)` pushes the mark of node `c` onto its left child and right child.
+2. `s.push_down(c, m)` pushes the mark of node `c` onto its left child and right child using mark function `m`.
 
 #### Data structure operations
 1. `s.search(l, r, m)` where `m` is a mark function searches the value defined by data functor in range [`l`, `r`).
