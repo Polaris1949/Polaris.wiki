@@ -36,7 +36,7 @@ std::cout << pol::switch_case([] { return 'D'; },
 ```cpp
 template<typename _Tp, typename... _Up>
 bool
-one_of(_Tp&&, std::tuple<_Up...>&&);
+one_of(_Tp&& __value, std::tuple<_Up...>&& __tuple);
 ```
 - *Effects*: Checks whether a value is in a `std::tuple`.
 - *Requires*: `_Tp` should be *EqualityComparable*.
