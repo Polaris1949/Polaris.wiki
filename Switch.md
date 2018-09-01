@@ -65,42 +65,52 @@ __switch_impl(_Tp&& __switch, _Up&& __default);
 
 ### `__switch_impl` (1)
 ```cpp
-template<typename _Tp, typename _Up, typename... _Vp, typename _Ap, typename _Bp>
+template<typename _Tp, typename _Up, typename... _Vp,
+         typename _Ap, typename _Bp>
 auto
-__switch_impl(_Tp&& __switch, _Up&& __default, std::pair<_Ap, _Bp>&& __cur, _Vp&&... __case);
+__switch_impl(_Tp&& __switch, _Up&& __default,
+              std::pair<_Ap, _Bp>&& __cur, _Vp&&... __case);
 ```
 
 ### `__switch_impl` (2)
 ```cpp
-template<typename _Tp, typename _Up, typename... _Vp, typename... _Ap, typename _Bp>
+template<typename _Tp, typename _Up, typename... _Vp,
+         typename... _Ap, typename _Bp>
 auto
-__switch_impl(_Tp&& __switch, _Up&& __default, std::pair<std::tuple<_Ap...>, _Bp>&& __cur, _Vp&&... __case);
+__switch_impl(_Tp&& __switch, _Up&& __default,
+              std::pair<std::tuple<_Ap...>, _Bp>&& __cur, _Vp&&... __case);
 ```
 
 ### `__switch_impl` (3)
 ```cpp
-template<typename _Tp, typename _Up, typename... _Vp, typename _Ap, typename _Bp, typename _Cp>
+template<typename _Tp, typename _Up, typename... _Vp,
+         typename _Ap, typename _Bp, typename _Cp>
 auto
-__switch_impl(_Tp&& __switch, _Up&& __default, std::tuple<_Ap, _Bp, _Cp>&& __cur, _Vp&&... __case);
+__switch_impl(_Tp&& __switch, _Up&& __default,
+              std::tuple<_Ap, _Bp, _Cp>&& __cur, _Vp&&... __case);
 ```
 
 ### `__switch_impl` (4)
 ```cpp
-template<typename _Tp, typename _Up, typename... _Vp, typename... _Ap, typename _Bp, typename _Cp>
+template<typename _Tp, typename _Up, typename... _Vp,
+         typename... _Ap, typename _Bp, typename _Cp>
 auto
-__switch_impl(_Tp&& __switch, _Up&& __default, std::tuple<std::tuple<_Ap...>, _Bp, _Cp>&& __cur, _Vp&&... __case);
+__switch_impl(_Tp&& __switch, _Up&& __default,
+              std::tuple<std::tuple<_Ap...>, _Bp, _Cp>&& __cur, _Vp&&... __case);
 ```
 
 ### `__one_of_impl` (0)
 ```cpp
-template<std::size_t __i, typename _Tp, typename... _Up, typename = std::enable_if_t<(__i < sizeof...(_Up))>>
+template<std::size_t __i, typename _Tp, typename... _Up,
+         typename = std::enable_if_t<(__i < sizeof...(_Up))>>
 bool
 __one_of_impl(_Tp&& __value, std::tuple<_Up...>&& __tuple);
 ```
 
 ### `__one_of_impl` (1)
 ```cpp
-template<std::size_t __i, typename _Tp, typename... _Up, typename = std::enable_if_t<(__i >= sizeof...(_Up))>, typename = void>
+template<std::size_t __i, typename _Tp, typename... _Up,
+         typename = std::enable_if_t<(__i >= sizeof...(_Up))>, typename = void>
 bool
 __one_of_impl(_Tp&& __value, std::tuple<_Up...>&& __tuple);
 ```
