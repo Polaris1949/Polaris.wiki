@@ -85,7 +85,7 @@ const data_func& data_functor() const;
 ```
 - *Effects*: Gets data calculating functor.
 - *Returns*: A data calculating functor const reference.
-- *Remarks*: You cannot modify it, or the data structure becomes invalid.
+- *Remarks*: You cannot modify it, or the data structure would be invalid.
 
 ```cpp
 size_type begin() const;
@@ -102,10 +102,37 @@ size_type end() const;
 - *Remarks*: The range of a `segment_tree` is like `[l, r)`.
 
 ### Node operations
-1. `s.push_up(c)` updates the value of node `c` using the value of its left child and right child.
-2. `s.push_down(c, m)` pushes the mark of node `c` onto its left child and right child using mark function `m`.
+```cpp
+tree_type& push_up(node_type* __pos);
+```
+- *Effects*: Updates value of node `__pos` from its child nodes, using calculating functor.
+- *Returns*: `*this`.
+
+```cpp
+template<typename _MarkFunc>
+tree_type& push_down(node_type* __pos, const _MarkFunc& __mark);
+```
+- *Effects*: Pushes mark of node `__pos` onto its child nodes, using mark functor `__mark`.
+- *Returns*: `*this`.
 
 ### Data structure operations
-1. `s.search(l, r, m)` where `m` is a mark function searches the value defined by data functor in range [`l`, `r`).
-2. `s.modify(p, x, f, m)` where `f` is a modify function and `m` is a mark function updates the value at position `p` using `f(c, x)` where `c` is the current node.
-3. `s.modify(l, r, x, f, m)` where `f` is a modify function and `m` is a mark function updates the value in range [`l`, `r`) `p` using `f(c, x)` where `c` is the current node.
+```cpp
+template<typename _MarkFunc>
+value_type search(size_type __begin, size_type __end, const _MarkFunc& __mark);
+```
+- *Effects*: Searches value in range `[l, r)`, using calculating functor and mark functor `__mark`.
+- *Returns*: Searched value.
+
+```cpp
+template<typename _ModifyFunc, typename _MarkFunc>
+tree_type& modify(size_type __pos, const value_type& __x, const _ModifyFunc& __func, const _MarkFunc& __mark);
+```
+- *Effects*: Modifies value at position `__pos`, using modify functor `__func` and mark functor `__mark`.
+- *Returns*: `*this`.
+
+```cpp
+template<typename _ModifyFunc, typename _MarkFunc>
+tree_type& modify(size_type __begin, size_type __end, const value_type& __x, const _ModifyFunc& __func, const _MarkFunc& __mark);
+```
+- *Effects*: Modifies value in range `[l, r)`, using modify functor `__func` and mark functor `__mark`.
+- *Returns*: `*this`.
