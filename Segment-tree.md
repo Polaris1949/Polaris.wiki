@@ -30,23 +30,76 @@ class segment_tree_node<_Tp, void>;
 ## Class template `segment_tree`
 
 ### Constructors
-- `segment_tree()` constructs an empty segment tree.
-- `segment_tree(l, r, v)` where v is a `vector` constructs a segment tree with the value of `v` from range [`l`, `r`).
+```cpp
+segment_tree();
+```
+- *Effects*: Constructs an empty `segment_tree`.
+
+```cpp
+template<typename _Seq>
+segment_tree(size_type __begin, size_type __end, const _Seq& __data);
+```
+- *Effects*: Constructs a `segment_tree` with the value of `__data` from range `[l, r)`.
+- *Requires*: `_Seq` should be *Sequence*.
 
 ### Destructor
-- `~segment_tree()` destroys a `segment_tree`.
+```cpp
+~segment_tree() noexcept;
+```
+- *Effects*: Destroys a `segment_tree`.
+- *Throws*: Nothing.
 
 ### Managing operations
-1. `s.construct(l, r, v)` where `v` is a `vector` creates a segment tree with the value of `v` from range [`l`, `r`).
-2. `s.destroy()` deletes the segment tree.
+```cpp
+template<typename _Seq>
+tree_type& construct(size_type __begin, size_type __end, const _Seq& __data);
+```
+- *Effects*: Constructs a `segment_tree` with the value of `__data` from range `[l, r)`.
+- *Requires*: `_Seq` should be *Sequence*.
+- *Returns*: `*this`.
+- *Remarks*: Original data (if any) would be destroyed.
+
+```cpp
+tree_type& destroy();
+```
+- *Effects*: Destroys all the data in a `segment_tree`.
+- *Returns*: `*this`.
 
 ### Data member operations
-1. `s.root()` returns the pointer of root.
-2. `s.infinite()` returns the value of infinite value.
-3. `s.data_functor()` returns the data functor.
-4. `s.begin()` returns the beginning of the range of the segment tree.
-5. `s.end()` returns the end of the range of the segment tree.
-6. **Note:** The range of the segment tree is like `[l, r)`.
+```cpp
+node_type*& root();
+const node_type*& root() const;
+```
+- *Effects*: Gets root pointer.
+- *Returns*: A root pointer (const) reference.
+
+```cpp
+value_type& infinite();
+const value_type& infinite() const;
+```
+- *Effects*: Gets infinite value representation.
+- *Returns*: A infinite value (const) reference.
+
+```cpp
+const data_func& data_functor() const;
+```
+- *Effects*: Gets data calculating functor.
+- *Returns*: A data calculating functor const reference.
+- *Remarks*: You cannot modify it, or the data structure becomes invalid.
+
+```cpp
+size_type begin() const;
+```
+- *Effects*: Gets beginning boundary of range of a `segment_tree`.
+- *Returns*: A beginning boundary.
+- *Remarks*: The range of a `segment_tree` is like `[l, r)`.
+
+```cpp
+size_type end() const;
+```
+- *Effects*: Gets end boundary of range of a `segment_tree`.
+- *Returns*: A end boundary.
+- *Remarks*: The range of a `segment_tree` is like `[l, r)`.
 
 ### Node operations
 1. `s.push_up(c)` updates the value of node `c` using the value of its left child and right child.
