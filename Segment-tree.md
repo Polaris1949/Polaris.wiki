@@ -125,14 +125,16 @@ value_type search(size_type __begin, size_type __end, const _MarkFunc& __mark);
 
 ```cpp
 template<typename _ModifyFunc, typename _MarkFunc>
-tree_type& modify(size_type __pos, const value_type& __x, const _ModifyFunc& __func, const _MarkFunc& __mark);
+tree_type& modify(size_type __pos, const value_type& __x,
+                  const _ModifyFunc& __func, const _MarkFunc& __mark);
 ```
 - *Effects*: Modifies value at position `__pos`, using modify functor `__func` and mark functor `__mark`.
 - *Returns*: `*this`.
 
 ```cpp
 template<typename _ModifyFunc, typename _MarkFunc>
-tree_type& modify(size_type __begin, size_type __end, const value_type& __x, const _ModifyFunc& __func, const _MarkFunc& __mark);
+tree_type& modify(size_type __begin, size_type __end, const value_type& __x,
+                  const _ModifyFunc& __func, const _MarkFunc& __mark);
 ```
 - *Effects*: Modifies value in range `[l, r)`, using modify functor `__func` and mark functor `__mark`.
 - *Returns*: `*this`.
