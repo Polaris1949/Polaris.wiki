@@ -1,12 +1,13 @@
 # Polaris library
 
 ## General
-This is a C++ library based on C++11. It contains a lot of useful tools.
+This is a C++ library generally based on C++17. It contains a lot of useful tools.
 
 ## Library introduction
-### [Segment tree library](Segment-tree)
-### [Switch library](Switch)
-### [Type traits library](Type-traits)
+- [Segment tree library](Segment-tree)
+- [Switch library](Switch)
+- [Type traits library](Type-traits)
+- [Union find set library](Union-find-set)
 
 ## About
-Polaris library developed by Polaris1949.
+Polaris library is developing by Polaris1949.
