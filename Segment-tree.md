@@ -1,33 +1,39 @@
 # Segment tree library
-You can use it by `#include <polaris/segment_tree>`.
+
+## Header
+```cpp
+#include <polaris/segment_tree>
+```
 
 ## Class template `segment_tree_node`
 ### Synopsis
 ```cpp
-template<typename _Tp, typename _MarkT>
+template<typename Tp, typename MarkT>
 class segment_tree_node;
 ```
 
 ### Template parameters
-- `_Tp` denotes a value type.
-- `_MarkT` denotes a mark type.
+- `Tp` denotes a value type.
+- `MarkT` denotes a mark type.
 
 ### Type aliases
 ```cpp
-using value_type = _Tp;
-using mark_type = _MarkT;
-using node_type = segment_tree_node<_Tp, _MarkT>;
+using value_type = Tp;
+using mark_type = MarkT;
+using node_type = segment_tree_node<Tp, MarkT>;
 using size_type = std::size_t;
 ```
 
-## Class specialization `segment_tree_node<_Tp, void>`
+## Class specialization `segment_tree_node<Tp, void>`
 ### Synopsis
 ```cpp
-template<typename _Tp>
-class segment_tree_node<_Tp, void>;
+template<typename Tp>
+class segment_tree_node<Tp, void>;
 ```
 
 ## Class template `segment_tree`
+### Synopsis
+- [ ] TODO
 
 ### Constructors
 ```cpp
@@ -36,11 +42,11 @@ segment_tree();
 - *Effects*: Constructs an empty `segment_tree`.
 
 ```cpp
-template<typename _Seq>
-segment_tree(size_type __begin, size_type __end, const _Seq& __data);
+template<typename Seq>
+segment_tree(size_type begin, size_type end, const Seq& data);
 ```
-- *Effects*: Constructs a `segment_tree` with the value of `__data` from range `[l, r)`.
-- *Requires*: `_Seq` should be *Sequence*.
+- *Effects*: Constructs a `segment_tree` with the value of `data` from range `[l, r)`.
+- *Requires*: `Seq` should be *Sequence*.
 
 ### Destructor
 ```cpp
@@ -51,11 +57,11 @@ segment_tree(size_type __begin, size_type __end, const _Seq& __data);
 
 ### Managing operations
 ```cpp
-template<typename _Seq>
-tree_type& construct(size_type __begin, size_type __end, const _Seq& __data);
+template<typename Seq>
+tree_type& construct(size_type begin, size_type end, const Seq& data);
 ```
-- *Effects*: Constructs a `segment_tree` with the value of `__data` from range `[l, r)`.
-- *Requires*: `_Seq` should be *Sequence*.
+- *Effects*: Constructs a `segment_tree` with the value of `data` from range `[l, r)`.
+- *Requires*: `Seq` should be *Sequence*.
 - *Returns*: `*this`.
 - *Remarks*: Original data (if any) would be destroyed.
 
@@ -103,38 +109,38 @@ size_type end() const;
 
 ### Node operations
 ```cpp
-tree_type& push_up(node_type* __pos);
+tree_type& push_up(node_type* pos);
 ```
-- *Effects*: Updates value of node `__pos` from its child nodes, using calculating functor.
+- *Effects*: Updates value of node `pos` from its child nodes, using calculating functor.
 - *Returns*: `*this`.
 
 ```cpp
-template<typename _MarkFunc>
-tree_type& push_down(node_type* __pos, const _MarkFunc& __mark);
+template<typename MarkFunc>
+tree_type& push_down(node_type* pos, const MarkFunc& mark);
 ```
-- *Effects*: Pushes mark of node `__pos` onto its child nodes, using mark functor `__mark`.
+- *Effects*: Pushes mark of node `pos` onto its child nodes, using mark functor `mark`.
 - *Returns*: `*this`.
 
 ### Data structure operations
 ```cpp
-template<typename _MarkFunc>
-value_type search(size_type __begin, size_type __end, const _MarkFunc& __mark);
+template<typename MarkFunc>
+value_type search(size_type begin, size_type end, const MarkFunc& mark);
 ```
-- *Effects*: Searches value in range `[l, r)`, using calculating functor and mark functor `__mark`.
+- *Effects*: Searches value in range `[l, r)`, using calculating functor and mark functor `mark`.
 - *Returns*: Searched value.
 
 ```cpp
-template<typename _ModifyFunc, typename _MarkFunc>
-tree_type& modify(size_type __pos, const value_type& __x,
-                  const _ModifyFunc& __func, const _MarkFunc& __mark);
+template<typename ModifyFunc, typename MarkFunc>
+tree_type& modify(size_type pos, const value_type& x,
+                  const ModifyFunc& func, const MarkFunc& mark);
 ```
-- *Effects*: Modifies value at position `__pos`, using modify functor `__func` and mark functor `__mark`.
+- *Effects*: Modifies value at position `pos`, using modify functor `func` and mark functor `mark`.
 - *Returns*: `*this`.
 
 ```cpp
-template<typename _ModifyFunc, typename _MarkFunc>
-tree_type& modify(size_type __begin, size_type __end, const value_type& __x,
-                  const _ModifyFunc& __func, const _MarkFunc& __mark);
+template<typename ModifyFunc, typename MarkFunc>
+tree_type& modify(size_type begin, size_type end, const value_type& x,
+                  const ModifyFunc& func, const MarkFunc& mark);
 ```
-- *Effects*: Modifies value in range `[l, r)`, using modify functor `__func` and mark functor `__mark`.
+- *Effects*: Modifies value in range `[l, r)`, using modify functor `func` and mark functor `mark`.
 - *Returns*: `*this`.
