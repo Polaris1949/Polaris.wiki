@@ -58,7 +58,7 @@ int main()
     }
 
     while (m--)
-	{
+    {
         int op{rnd() % 4 + 1};
         int l{rnd() % n + 1};
         int r{rnd() % n + 1};
