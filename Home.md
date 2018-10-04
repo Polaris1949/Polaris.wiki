@@ -5,6 +5,7 @@ This is a C++ library generally based on C++17. It contains a lot of useful tool
 
 ## Library introduction
 - [Chtholly tree library](Chtholly-tree)
+- [Link cut tree library](Link-cut-tree)
 - [Segment tree library](Segment-tree)
 - [Switch library](Switch)
 - [Type traits library](Type-traits)

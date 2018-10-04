@@ -1,4 +1,4 @@
-# Link-cut tree library
+# Link cut tree library
 
 ## Header
 ```cpp
