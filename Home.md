@@ -1,7 +1,8 @@
 # Polaris library
 
 ## General
-This is a C++ library generally based on C++17. It contains a lot of useful tools.
+- This is a C++ library generally based on C++17.
+- It contains a lot of useful tools.
 
 ## Library introduction
 - [Chtholly tree library](Chtholly-tree)
@@ -12,4 +13,4 @@ This is a C++ library generally based on C++17. It contains a lot of useful tool
 - [Union find set library](Union-find-set)
 
 ## About
-Polaris library is developing by Polaris1949.
+- Polaris library is developing by Polaris1949.

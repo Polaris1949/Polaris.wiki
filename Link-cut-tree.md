@@ -1,5 +1,9 @@
 # Link cut tree library
 
+## Caveats
+- The optimization level should be set at least `-O2`.
+- Turn off synchronization with C I/O in C++ I/O when in OI.
+
 ## Header
 ```cpp
 #include <polaris/link_cut_tree>
