@@ -9,6 +9,7 @@
 - [Link cut tree library](Link-cut-tree)
 - [Segment tree library](Segment-tree)
 - [Switch library](Switch)
+- [Tree array library](Tree-array)
 - [Type traits library](Type-traits)
 - [Union find set library](Union-find-set)
 
